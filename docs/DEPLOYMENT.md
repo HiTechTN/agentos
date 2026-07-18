@@ -131,7 +131,7 @@ Caddy auto-provisions Let's Encrypt certificates.
 git tag -l
 
 # Checkout previous version
-git checkout v7.2.2  # or any previous tag
+git checkout v8.0.0  # or any previous tag
 docker compose pull
 docker compose up -d
 

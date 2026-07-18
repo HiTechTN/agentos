@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# AgentOS v7.2.2 — Quick Install Script
+# AgentOS v8.0.0 — Quick Install Script
 # Usage: curl -sSL https://raw.githubusercontent.com/HiTechTN/agentos/main/install.sh | bash
 # =============================================================================
 set -euo pipefail

@@ -125,7 +125,7 @@ export default function LoginScreen() {
           </View>
           <Text style={styles.title}>AgentOS</Text>
           <Text style={styles.subtitle}>Multi-Agent Platform</Text>
-          <Text style={styles.versionText}>Association AgentOS · v7.2.2</Text>
+          <Text style={styles.versionText}>Association AgentOS · v8.0.0</Text>
         </View>
 
         <View style={styles.card}>
