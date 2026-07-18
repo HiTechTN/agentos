@@ -1,5 +1,25 @@
 # Changelog
 
+## [8.0.0] — 2026-07-18
+
+### Added
+- **Pre-commit hooks** — gitleaks (secret detection) + ruff (lint/format) via `.pre-commit-config.yaml`
+- **Dependabot** — Automated dependency updates for pip, Docker, and GitHub Actions (`.github/dependabot.yml`)
+- **Documentation suite** — 4 comprehensive guides in `docs/`:
+  - `DEPLOYMENT.md` — Production deployment, TLS, backup/restore, security checklist
+  - `INTEGRATION.md` — API keys, auth, MCP, custom sub-agents, CI/CD integration
+  - `USAGE.md` — Agent examples, Kanban, HITL, model discovery, Intelligence Engine, FAQ
+  - `ARCHITECTURE.md` — System diagrams, module responsibilities, learning cycle, DB schema
+
+### Changed
+- Version bumped to 8.0.0 (pyproject.toml, settings.py, schemas/responses.py, README, install.sh)
+- Coverage target: 99% → **100%**
+- README updated: Smart LLM Router + Model Discovery features, Model API endpoints, 100% coverage badge
+
+### Security
+- Pre-commit gitleaks hook prevents secret commits
+- Dependabot monitors for vulnerable dependencies weekly
+
 ## [7.2.2] — 2026-06-26
 
 ### Added

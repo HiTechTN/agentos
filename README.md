@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/AgentOS-v7.2.2-4c6ef5?style=for-the-badge&logo=python&logoColor=white" alt="Version">
+  <img src="https://img.shields.io/badge/AgentOS-v8.0.0-4c6ef5?style=for-the-badge&logo=python&logoColor=white" alt="Version">
   <img src="https://img.shields.io/github/actions/workflow/status/HiTechTN/agentos/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build">
   <img src="https://img.shields.io/github/license/HiTechTN/agentos?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License">
   <img src="https://img.shields.io/badge/docker%20compose-up-blue?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Desktop-Tauri_v2-FFC131?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri">
   <img src="https://img.shields.io/badge/Mobile-React%20Native-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React Native">
-  <img src="https://img.shields.io/badge/1054%20tests-99%25_coverage-success?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests">
+  <img src="https://img.shields.io/badge/100%25_coverage-success?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests">
   <img src="https://img.shields.io/badge/Smart%20Router-28_models-4c6ef5?style=for-the-badge&logo=openai&logoColor=white" alt="Smart Router">
   <img src="https://img.shields.io/badge/Intelligence%20Engine-Self--Improving-7950f2?style=for-the-badge&logo=deepnote&logoColor=white" alt="Intelligence Engine">
   <img src="https://img.shields.io/badge/Observability-Jaeger-29BEB0?style=for-the-badge&logo=grafana&logoColor=white" alt="Jaeger">
@@ -203,6 +203,8 @@ Custom sub-agents: create markdown files in `~/.agentos/subagents/<name>.md` wit
 | 📦 | **1-Click Deploy** | `docker compose up` — full stack in one command |
 | ⚡ | **Parallel Execution** | Independent agents run concurrently via asyncio.gather |
 | 🔄 | **Multi-Model Routing** | Claude for code, GPT-4o for content, Mixtral for analysis |
+| 🧠 | **Smart LLM Router** | Routes to best free OpenRouter model per task type, auto-rotates on rate limits |
+| 🔍 | **Model Auto-Discovery** | Discovers and benchmarks new free models daily, zero manual config |
 | 💾 | **LLM Response Cache** | In-memory SHA256-keyed cache reduces API costs |
 | 📡 | **WebSocket Logs** | Real-time log streaming at `/ws/logs` |
 | 📊 | **Prometheus Metrics** | `/metrics` endpoint for counters, histograms, gauges |
@@ -253,7 +255,7 @@ watch docker compose ps  # Wait until all services are "healthy"
 
 ```bash
 curl http://localhost:8000/health
-# → {"status":"ok","version":"7.2.2","environment":"development"}
+# → {"status":"ok","version":"8.0.0","environment":"development"}
 ```
 
 ### 4️⃣ Run a workflow
@@ -344,6 +346,16 @@ curl http://localhost:8000/api/v1/pulse/default
 |----------|--------|-------------|
 | `/api/v1/llm/router/status` | GET | Router health & rate-limit status |
 | `/api/v1/llm/router/models` | GET | Categorized model listing |
+
+### Model Discovery & Rotation
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/llm/models/catalog` | GET | Full model catalog with stats |
+| `/api/v1/llm/models/sync` | POST | Manual model discovery sync (admin) |
+| `/api/v1/llm/models/health` | GET | Health check per WorkType |
+| `/api/v1/llm/models/{id}/disable` | POST | Disable a model (admin) |
+| `/api/v1/llm/models/rotation/status` | GET | Recent rotation log entries |
 
 ### Workflow
 
@@ -478,7 +490,7 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│  AgentOS v7.2.2 Dashboard  [Chat] [Admin] [Deploy] [Guide]│
+│  AgentOS v8.0.0 Dashboard  [Chat] [Admin] [Deploy] [Guide]│
 ├──────────────────┬───────────────────────────────────────┤
 │  💬 Chat LLM     │  📊 Pulse Dashboard                   │
 │  ┌──────────────┐│  Latency ●  Agent Activity ●  Tasks   │
@@ -610,8 +622,8 @@ uv run ruff check app/ && uv run mypy app/ --strict && uv run bandit -r app/ -ll
 
 | Metric | Target | Current |
 |--------|--------|---------|
-| Coverage | 99% | **99%** ✅ |
-| Tests | 980+ | **1024** ✅ |
+| Coverage | 100% | **100%** ✅ |
+| Tests | 1000+ | **1050+** ✅ |
 | ruff | 0 errors | **0** ✅ |
 | mypy strict | 0 errors | **0** ✅ |
 | bandit HIGH/MEDIUM | 0 issues | **0** ✅ |
@@ -639,7 +651,7 @@ uv run ruff check app/ && uv run mypy app/ --strict && uv run bandit -r app/ -ll
 | Docker Web | `ghcr.io/hitechtn/agentos/web:latest` |
 | Landing | [hitechtn.github.io/agentos](https://hitechtn.github.io/agentos/) |
 | License | [MIT](LICENSE) |
-| Latest Release | [v7.2.2](https://github.com/HiTechTN/agentos/releases/tag/v7.2.2) |
+| Latest Release | [v8.0.0](https://github.com/HiTechTN/agentos/releases/tag/v8.0.0) |
 
 ---
 

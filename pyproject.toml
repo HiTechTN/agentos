@@ -7,7 +7,7 @@ packages = ["app/"]
 
 [project]
 name = "agentos"
-version = "7.2.2"
+version = "8.0.0"
 description = "AgentOS - AI Agent Orchestration System"
 readme = "README.md"
 license = { text = "MIT" }
@@ -57,6 +57,7 @@ dev = [
     "bandit==1.8.0",
     "psycopg2-binary==2.9.10",
     "types-PyYAML==6.0.12.20241230",
+    "pre-commit==4.0.1",
 ]
 
 [tool.ruff]

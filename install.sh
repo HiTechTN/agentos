@@ -5,8 +5,8 @@
 # =============================================================================
 set -euo pipefail
 
-VERSION="7.2.2"                          # App version (pip, mobile)
-DESKTOP_VERSION="7.2.2"                 # Desktop package filenames
+VERSION="8.0.0"                          # App version (pip, mobile)
+DESKTOP_VERSION="8.0.0"                 # Desktop package filenames
 REPO="HiTechTN/agentos"
 BRANCH="main"
 GH_BASE="https://github.com/$REPO/releases/download/v$VERSION"
