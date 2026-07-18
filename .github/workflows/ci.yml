@@ -99,7 +99,7 @@ jobs:
             --cov-fail-under=99 \
             -v \
             --tb=short
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@v7
         with: { files: coverage.xml }
 
   validate:
