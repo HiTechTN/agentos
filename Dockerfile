@@ -1,5 +1,5 @@
 # AgentOS v5.0 — Multi-stage, non-root, uv-based
-FROM python:3.13-slim AS builder
+FROM python:3.14-slim AS builder
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc libpq-dev curl && \
@@ -17,7 +17,7 @@ COPY app/ ./app/
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
-FROM python:3.13-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 RUN groupadd --gid 1001 agentos && \
     useradd --uid 1001 --gid agentos --shell /bin/bash --create-home agentos && \
